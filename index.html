@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wonderful World of Bananas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --banana-yellow: #FFE135;
+    --banana-dark: #E6B800;
+    --banana-light: #FFF9C4;
+    --tropical-green: #2E7D32;
+    --tropical-teal: #00897B;
+    --hot-pink: #FF4081;
+    --deep-purple: #4A148C;
+    --warm-orange: #FF6D00;
+    --sky-blue: #29B6F6;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFECB3 30%, #FFE082 60%, #FFD54F 100%);
+    color: #3E2723;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating banana emojis */
+  .floating-banana {
+    position: fixed;
+    font-size: 2rem;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatBanana linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatBanana {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: radial-gradient(ellipse at center, rgba(255,225,53,0.4) 0%, transparent 70%);
+  }
+
+  .hero-banana {
+    font-size: 8rem;
+    animation: heroSpin 3s ease-in-out infinite, heroPulse 2s ease-in-out infinite alternate;
+    display: inline-block;
+    filter: drop-shadow(0 10px 30px rgba(255,193,7,0.5));
+  }
+
+  @keyframes heroSpin {
+    0%, 100% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+  }
+
+  @keyframes heroPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.15); }
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, var(--warm-orange), var(--banana-dark), var(--tropical-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 1rem 0;
+    line-height: 1.1;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+    text-shadow: none;
+  }
+
+  @keyframes titleGlow {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.2); }
+  }
+
+  .hero .subtitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5D4037;
+    margin-bottom: 2rem;
+    animation: fadeSlideUp 1s ease-out 0.5s both;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 1.2rem;
+    color: #795548;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Section Styling */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--warm-orange), var(--banana-yellow), var(--tropical-green));
+    margin: 0.5rem auto;
+    border-radius: 3px;
+  }
+
+  /* Fun Facts Section */
+  .facts-section {
+    background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,249,196,0.7));
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    margin: 2rem auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .fact-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--banana-yellow), var(--warm-orange), var(--hot-pink));
+  }
+
+  .fact-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(255,193,7,0.2);
+    border-color: var(--banana-yellow);
+  }
+
+  .fact-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: emojiWiggle 2s ease-in-out infinite;
+  }
+
+  .fact-card:nth-child(2) .fact-emoji { animation-delay: 0.3s; }
+  .fact-card:nth-child(3) .fact-emoji { animation-delay: 0.6s; }
+  .fact-card:nth-child(4) .fact-emoji { animation-delay: 0.9s; }
+  .fact-card:nth-child(5) .fact-emoji { animation-delay: 1.2s; }
+  .fact-card:nth-child(6) .fact-emoji { animation-delay: 1.5s; }
+
+  @keyframes emojiWiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+  }
+
+  .fact-card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--tropical-green);
+    margin-bottom: 0.5rem;
+  }
+
+  .fact-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #5D4037;
+  }
+
+  /* Banana-o-Meter */
+  .meter-section {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+
+  .meter-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 30px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  .meter-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: #5D4037;
+    margin-bottom: 1rem;
+  }
+
+  .meter-bar-outer {
+    width: 100%;
+    height: 50px;
+    background: #f5f5f5;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #E0E0E0;
+  }
+
+  .meter-bar-inner {
+    height: 100%;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #FFF176, var(--banana-yellow), var(--warm-orange), var(--hot-pink));
+    width: 0%;
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 15px;
+    box-shadow: 0 0 20px rgba(255,225,53,0.5);
+  }
+
+  .meter-bar-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255,255,255,0.3) 50%,
+      transparent 100%
+    );
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .meter-value {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 1;
+    position: relative;
+  }
+
+  .meter-description {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: #795548;
+    font-weight: 600;
+  }
+
+  .meter-emoji-track {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+  }
+
+  /* Nutrition Table */
+  .nutrition-section {
+    background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,249,196,0.8));
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    margin: 2rem auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+  }
+
+  .nutrition-intro {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #5D4037;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .nutrition-table-wrapper {
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: linear-gradient(135deg, var(--banana-dark), var(--warm-orange));
+  }
+
+  th {
+    padding: 1.2rem 1.5rem;
+    text-align: left;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    color: #4E342E;
+    border-bottom: 1px solid #FFF9C4;
+    font-weight: 600;
+  }
+
+  tr:hover td {
+    background: rgba(255,225,53,0.1);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  td:first-child {
+    font-weight: 800;
+    color: var(--tropical-green);
+  }
+
+  .table-footer {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #8D6E63;
+    font-style: italic;
+  }
+
+  /* Types of Bananas */
+  .types-section {
+    padding: 4rem 2rem;
+  }
+
+  .types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .type-card {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .type-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,225,53,0.1), transparent, rgba(255,109,0,0.1), transparent);
+    animation: cardRotate 6s linear infinite;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .type-card:hover::before { opacity: 1; }
+
+  @keyframes cardRotate {
+    100% { transform: rotate(360deg); }
+  }
+
+  .type-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 25px 50px rgba(255,193,7,0.2);
+  }
+
+  .type-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .type-card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--warm-orange);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .type-card .type-aka {
+    font-size: 0.85rem;
+    color: #9E9E9E;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .type-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #5D4037;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Banana Jokes Ticker */
+  .jokes-section {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .joke-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--deep-purple), #6A1B9A);
+    border-radius: 30px;
+    padding: 3rem;
+    color: white;
+    box-shadow: 0 20px 60px rgba(74,20,140,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .joke-container::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,225,53,0.1) 0%, transparent 60%);
+    animation: jokeGlow 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes jokeGlow {
+    0% { transform: translate(-20%, -20%); }
+    100% { transform: translate(20%, 20%); }
+  }
+
+  .joke-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .joke-btn {
+    margin-top: 1.5rem;
+    padding: 1rem 2.5rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    background: var(--banana-yellow);
+    color: #3E2723;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 5px 20px rgba(255,225,53,0.4);
+  }
+
+  .joke-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(255,225,53,0.6);
+  }
+
+  .joke-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 3rem;
+    background: linear-gradient(135deg, #3E2723, #4E342E);
+    color: #FFCC80;
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .footer-banana {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: heroSpin 3s ease-in-out infinite;
+  }
+
+  footer a {
+    color: var(--banana-yellow);
+    text-decoration: none;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Banana counter in corner */
+  .banana-counter {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: white;
+    border-radius: 20px;
+    padding: 0.8rem 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: #5D4037;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    z-index: 100;
+    cursor: pointer;
+    transition: transform 0.3s;
+    user-select: none;
+  }
+
+  .banana-counter:hover { transform: scale(1.1); }
+  .banana-counter:active { transform: scale(0.9); }
+
+  .banana-counter .count {
+    color: var(--warm-orange);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero-banana { font-size: 5rem; }
+    .section-title { font-size: 2rem; }
+    .facts-grid { grid-template-columns: 1fr; }
+    .types-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating Bananas (generated by JS) -->
+
+<!-- Hero Section -->
+<section class="hero">
+  <span class="hero-banana">&#127820;</span>
+  <h1>The Wonderful World<br>of Bananas</h1>
+  <p class="subtitle">The fruit that changed civilization. No, seriously.</p>
+  <div class="scroll-hint">&#11015; Scroll to go bananas &#11015;</div>
+</section>
+
+<!-- Fun Facts Section -->
+<section class="facts-section reveal">
+  <h2 class="section-title">Mind-Blowing Banana Facts &#129327;</h2>
+  <div class="facts-grid">
+    <div class="fact-card">
+      <span class="fact-emoji">&#127810;</span>
+      <h3>Bananas Are Berries</h3>
+      <p>Botanically, bananas are berries but strawberries are NOT. Science has been trolling us for centuries.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-emoji">&#9762;&#65039;</span>
+      <h3>Slightly Radioactive</h3>
+      <p>Bananas contain potassium-40, making them mildly radioactive. You'd need to eat 10 million at once to get radiation poisoning. Challenge accepted? Please don't.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-emoji">&#129308;</span>
+      <h3>98.7% Human DNA</h3>
+      <p>Humans share about 60% of their DNA with bananas. So next time someone calls you a banana, that's technically a compliment.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-emoji">&#128008;</span>
+      <h3>Banana Slippers</h3>
+      <p>In Japan, banana fiber is used to make fabric. You could literally wear a banana to a job interview. HR might have questions.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-emoji">&#127758;</span>
+      <h3>150+ Countries</h3>
+      <p>Over 1,000 varieties of bananas are grown in 150+ countries. More than 100 billion bananas are eaten worldwide each year. That's bananas.</p>
+    </div>
+    <div class="fact-card">
+      <span class="fact-emoji">&#128640;</span>
+      <h3>Faster Than You Think</h3>
+      <p>A banana ripens so quickly because it produces ethylene gas. It's basically a tiny fruit that's constantly pressuring its friends to also get ripe.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Banana-o-Meter -->
+<section class="meter-section reveal">
+  <h2 class="section-title">The Banana-o-Meter &#127823;</h2>
+  <div class="meter-container">
+    <div class="meter-label">Your Daily Banana Enthusiasm Level</div>
+    <div class="meter-bar-outer">
+      <div class="meter-bar-inner" id="banana-meter">
+        <span class="meter-value" id="meter-value">0%</span>
+      </div>
+    </div>
+    <div class="meter-emoji-track">
+      <span>&#128532;</span>
+      <span>&#128528;</span>
+      <span>&#128578;</span>
+      <span>&#128513;</span>
+      <span>&#129321;</span>
+    </div>
+    <p class="meter-description" id="meter-desc">Scroll down to charge your banana enthusiasm...</p>
+  </div>
+</section>
+
+<!-- Nutritional Info -->
+<section class="nutrition-section reveal">
+  <h2 class="section-title">Nutritional Powerhouse &#128170;</h2>
+  <p class="nutrition-intro">
+    One medium banana (about 118g) packs a serious nutritional punch.
+    It's nature's energy bar, except it doesn't cost $4.99 and come in a foil wrapper with a picture of a mountain on it.
+  </p>
+  <div class="nutrition-table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Nutrient</th>
+          <th>Amount</th>
+          <th>% Daily Value</th>
+          <th>Why You Care</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>&#9889; Calories</td>
+          <td>105 kcal</td>
+          <td>5%</td>
+          <td>Perfect pre-workout fuel</td>
+        </tr>
+        <tr>
+          <td>&#127834; Carbs</td>
+          <td>27g</td>
+          <td>9%</td>
+          <td>Natural sugars + fiber = sustained energy</td>
+        </tr>
+        <tr>
+          <td>&#129526; Fiber</td>
+          <td>3.1g</td>
+          <td>11%</td>
+          <td>Keeps your gut happy</td>
+        </tr>
+        <tr>
+          <td>&#128171; Potassium</td>
+          <td>422mg</td>
+          <td>12%</td>
+          <td>Bye-bye muscle cramps</td>
+        </tr>
+        <tr>
+          <td>&#127774; Vitamin B6</td>
+          <td>0.43mg</td>
+          <td>25%</td>
+          <td>Brain food, mood booster</td>
+        </tr>
+        <tr>
+          <td>&#127819; Vitamin C</td>
+          <td>10.3mg</td>
+          <td>17%</td>
+          <td>Immune system's best friend</td>
+        </tr>
+        <tr>
+          <td>&#129504; Magnesium</td>
+          <td>32mg</td>
+          <td>8%</td>
+          <td>Sleep better, stress less</td>
+        </tr>
+        <tr>
+          <td>&#128156; Manganese</td>
+          <td>0.32mg</td>
+          <td>14%</td>
+          <td>Bone health superhero</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="table-footer">* Values based on one medium banana. Results may vary depending on how dramatically you peel it.</p>
+</section>
+
+<!-- Types of Bananas -->
+<section class="types-section reveal">
+  <h2 class="section-title">Types of Bananas &#127820;</h2>
+  <div class="types-grid">
+    <div class="type-card">
+      <span class="type-icon">&#127820;</span>
+      <h3>Cavendish</h3>
+      <div class="type-aka">The Classic</div>
+      <p>The one you know and love from every grocery store on Earth. It's the Taylor Swift of bananas -- universally popular, impossible to avoid.</p>
+    </div>
+    <div class="type-card">
+      <span class="type-icon">&#128308;</span>
+      <h3>Red Banana</h3>
+      <div class="type-aka">The Mysterious One</div>
+      <p>Sweeter and softer with a hint of raspberry. It's the banana that went to art school and came back "different" but honestly better.</p>
+    </div>
+    <div class="type-card">
+      <span class="type-icon">&#128991;</span>
+      <h3>Plantain</h3>
+      <div class="type-aka">The Chef's Pick</div>
+      <p>The banana you have to cook. It's the banana that went to culinary school. Fried, boiled, mashed -- it does it all. Raw? Absolutely not.</p>
+    </div>
+    <div class="type-card">
+      <span class="type-icon">&#129392;</span>
+      <h3>Lady Finger</h3>
+      <div class="type-aka">The Tiny Gourmet</div>
+      <p>Small, sweet, and elegant. The chihuahua of bananas. What it lacks in size, it makes up for in "I'm fancier than you" energy.</p>
+    </div>
+    <div class="type-card">
+      <span class="type-icon">&#127861;</span>
+      <h3>Blue Java</h3>
+      <div class="type-aka">The Ice Cream Banana</div>
+      <p>Tastes like vanilla custard. Yes, really. Also called the "Ice Cream Banana." Nature just decided to show off with this one.</p>
+    </div>
+    <div class="type-card">
+      <span class="type-icon">&#128154;</span>
+      <h3>Burro</h3>
+      <div class="type-aka">The Tangy Rebel</div>
+      <p>Stubbier and slightly tangy with a lemony kick. The banana equivalent of that friend who puts hot sauce on everything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Banana Jokes -->
+<section class="jokes-section reveal">
+  <h2 class="section-title">Banana Joke Generator &#129315;</h2>
+  <div class="joke-container">
+    <div class="joke-text" id="joke-text">
+      Why did the banana go to the doctor? Because it wasn't peeling well!
+    </div>
+    <button class="joke-btn" id="joke-btn" onclick="nextJoke()">
+      &#127820; Another One! &#127820;
+    </button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-banana">&#127820;</span>
+  <p>Made with &#128155; and an unreasonable amount of banana enthusiasm</p>
+  <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.7;">
+    No bananas were harmed in the making of this website. Several were eaten.
+  </p>
+  <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">
+    &copy; 2026 The Banana Appreciation Society (not a real organization... yet)
+  </p>
+</footer>
+
+<!-- Banana Counter -->
+<div class="banana-counter" id="banana-counter" onclick="clickBanana()">
+  &#127820; <span class="count" id="click-count">0</span> bananas clicked
+</div>
+
+<script>
+  // ===== Floating Bananas =====
+  function createFloatingBananas() {
+    const emojis = ['\u{1F34C}', '\u{1F34C}', '\u{1F34C}', '\u{1F34E}', '\u{1F34A}', '\u{1F34B}'];
+    for (let i = 0; i < 15; i++) {
+      const banana = document.createElement('div');
+      banana.className = 'floating-banana';
+      banana.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      banana.style.left = Math.random() * 100 + 'vw';
+      banana.style.animationDuration = (8 + Math.random() * 12) + 's';
+      banana.style.animationDelay = (Math.random() * 10) + 's';
+      banana.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+      document.body.appendChild(banana);
+    }
+  }
+  createFloatingBananas();
+
+  // ===== Scroll Reveal =====
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  revealElements.forEach(el => observer.observe(el));
+
+  // ===== Banana-o-Meter =====
+  let meterAnimated = false;
+  const meterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !meterAnimated) {
+        meterAnimated = true;
+        animateMeter();
+      }
+    });
+  }, { threshold: 0.5 });
+  meterObserver.observe(document.getElementById('banana-meter'));
+
+  function animateMeter() {
+    const meter = document.getElementById('banana-meter');
+    const valueEl = document.getElementById('meter-value');
+    const descEl = document.getElementById('meter-desc');
+    const target = 94;
+    let current = 0;
+
+    const descriptions = [
+      { at: 0, text: "Hmm, you don't seem that excited about bananas yet..." },
+      { at: 20, text: "Okay, mild banana curiosity detected..." },
+      { at: 40, text: "Your banana interest is growing! Keep going!" },
+      { at: 60, text: "Now we're talking! You're becoming a true banana fan!" },
+      { at: 80, text: "ALMOST THERE! Peak banana enthusiasm approaching!" },
+      { at: 90, text: "&#127820; MAXIMUM BANANA OVERDRIVE! You are now 94% banana! &#127820;" }
+    ];
+
+    const interval = setInterval(() => {
+      current++;
+      if (current > target) {
+        clearInterval(interval);
+        return;
+      }
+      meter.style.width = current + '%';
+      valueEl.textContent = current + '%';
+
+      for (let i = descriptions.length - 1; i >= 0; i--) {
+        if (current >= descriptions[i].at) {
+          descEl.innerHTML = descriptions[i].text;
+          break;
+        }
+      }
+    }, 30);
+  }
+
+  // ===== Banana Jokes =====
+  const jokes = [
+    "Why did the banana go to the doctor? Because it wasn't peeling well!",
+    "What do you call two banana peels? A pair of slippers!",
+    "Why do bananas use sunscreen? Because they peel!",
+    "What's a banana's favorite gymnastics move? The splits!",
+    "Why was the banana so popular? Because it had a-peel!",
+    "What did the banana say to the dog? Nothing. Bananas can't talk.",
+    "Why don't bananas snore? Because they don't want to wake up the rest of the bunch!",
+    "Time flies like an arrow. Fruit flies like a banana.",
+    "What's yellow and always points north? A magnetic banana!",
+    "Why did the banana fail the driving test? It kept peeling out!",
+    "A man walks into a bar and orders a banana daiquiri. The bartender says, 'Sorry, we're out of bananas.' The man says, 'Fine, I'll have a banana split.' The bartender says, 'Sir, we're still out of bananas.' The man says, 'OK, banana cream pie then.' The bartender says, 'Look, spell CAT as in CATASTROPHE.' 'C-A-T.' 'Now spell DOG as in DOGMATIC.' 'D-O-G.' 'Now spell BANANA as in BANANA DAIQUIRI.' '...there's no banana in banana daiquiri.' 'THAT'S WHAT I'VE BEEN TRYING TO TELL YOU!'",
+    "Knock knock! Who's there? Banana. Banana who? Knock knock! Who's there? Banana. Banana who? Knock knock! Who's there? Orange. Orange who? Orange you glad I didn't say banana?",
+    "What do you call a banana that likes to dance? A banana shake!",
+    "I slipped on a banana peel once. It wasn't funny at the time, but looking back, it was a classic.",
+    "What's the best thing to put in a banana cream pie? Your teeth."
+  ];
+
+  let jokeIndex = 0;
+  function nextJoke() {
+    jokeIndex = (jokeIndex + 1) % jokes.length;
+    const jokeEl = document.getElementById('joke-text');
+    jokeEl.style.opacity = 0;
+    jokeEl.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      jokeEl.textContent = jokes[jokeIndex];
+      jokeEl.style.transition = 'all 0.4s ease';
+      jokeEl.style.opacity = 1;
+      jokeEl.style.transform = 'translateY(0)';
+    }, 300);
+  }
+
+  // ===== Banana Click Counter =====
+  let bananaClicks = 0;
+  function clickBanana() {
+    bananaClicks++;
+    document.getElementById('click-count').textContent = bananaClicks;
+
+    // Burst effect
+    const counter = document.getElementById('banana-counter');
+    counter.style.transform = 'scale(1.3)';
+    setTimeout(() => counter.style.transform = 'scale(1)', 200);
+
+    // Spawn flying banana
+    const flyBanana = document.createElement('div');
+    flyBanana.textContent = '\u{1F34C}';
+    flyBanana.style.cssText = `
+      position: fixed;
+      bottom: 4rem;
+      right: 3rem;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 200;
+      transition: all 1s ease-out;
+    `;
+    document.body.appendChild(flyBanana);
+    requestAnimationFrame(() => {
+      flyBanana.style.transform = `translate(${-50 + Math.random()*100}px, ${-200 - Math.random()*200}px) rotate(${Math.random()*360}deg)`;
+      flyBanana.style.opacity = '0';
+    });
+    setTimeout(() => flyBanana.remove(), 1200);
+
+    // Easter egg at milestones
+    if (bananaClicks === 10) {
+      launchConfetti();
+    }
+    if (bananaClicks === 50) {
+      document.body.style.transition = 'filter 0.5s';
+      document.body.style.filter = 'hue-rotate(180deg)';
+      setTimeout(() => document.body.style.filter = 'none', 2000);
+    }
+    if (bananaClicks === 100) {
+      alert('\u{1F34C}\u{1F389} CONGRATULATIONS! You clicked 100 bananas! You are now an official Banana Master! Your friends would be so proud. \u{1F34C}\u{1F389}');
+    }
+  }
+
+  // ===== Mini Confetti =====
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    const colors = ['#FFE135', '#FF6D00', '#FF4081', '#2E7D32', '#29B6F6', '#4A148C', '#FFCC80'];
+
+    for (let i = 0; i < 150; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 2 + Math.random() * 5,
+        rot: Math.random() * 360,
+        rotSpeed: -5 + Math.random() * 10,
+        opacity: 1
+      });
+    }
+
+    let frame = 0;
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      particles.forEach(p => {
+        if (p.opacity <= 0) return;
+        alive = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.1;
+        p.rot += p.rotSpeed;
+        if (p.y > canvas.height + 20) p.opacity = 0;
+        if (frame > 60) p.opacity -= 0.01;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (alive) requestAnimationFrame(animate);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    animate();
+  }
+
+  // ===== Parallax on hero banana =====
+  window.addEventListener('mousemove', (e) => {
+    const hero = document.querySelector('.hero-banana');
+    if (!hero) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    hero.style.transform = `translate(${x}px, ${y}px)`;
+  });
+</script>
+</body>
+</html>
